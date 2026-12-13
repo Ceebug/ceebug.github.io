@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Video Player</title>
+  <style>
+    body {
+      margin: 0;
+      background: #0a0a0a;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .player-container {
+      position: relative;
+      width: 80%;
+      height: 80%;
+      background: #141414;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    #overlay {
+      position: absolute;
+      inset: 0;
+      background: #141414;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      z-index: 2;
+    }
+    .ytp-play-button {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1.5px solid rgba(255, 255, 255, 0.18);
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      transition: 
+        transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+    }
+    .ytp-play-button svg {
+      opacity: 0.85;
+      transition: opacity 0.2s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #overlay:hover .ytp-play-button {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.45);
+      transform: scale(1.06);
+    }
+    #overlay:hover .ytp-play-button svg {
+      opacity: 1;
+      transform: translateX(1px);
+    }
+    #overlay:active .ytp-play-button {
+      transform: scale(0.96);
+    }
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="player-container" id="container">
+    <div id="overlay" onclick="startRickRoll()">
+      <button class="ytp-play-button ytp-button" aria-keyshortcuts="k" data-title-no-tooltip="Play" aria-label="Play keyboard shortcut k" data-tooltip-title="Play (k)">
+        <svg fill="none" height="40" viewBox="0 0 36 36" width="40">
+          <path d="M 17 8.6 L 10.89 4.99 C 9.39 4.11 7.5 5.19 7.5 6.93 C 7.5 6.93 7.5 6.93 7.5 6.93 L 7.5 29.06 C 7.5 30.8 9.39 31.88 10.89 31 C 10.89 31 10.89 31 10.89 31 L 17 27.4 C 17 27.4 17 27.4 17 27.4 C 17 27.4 17 27.4 17 27.4 L 17 8.6 C 17 8.6 17 8.6 17 8.6 C 17 8.6 17 8.6 17 8.6 Z M 17 8.6 L 17 8.6 C 17 8.6 17 8.6 17 8.6 C 17 8.6 17 8.6 17 8.6 V 27.4 C 17 27.4 17 27.4 17 27.4 C 17 27.4 17 27.4 17 27.4 L 33 18 C 33 18 33 18 33 18 C 33 18 33 18 33 18 V 18 L 17 8.6 C 17 8.6 17 8.6 17 8.6 C 17 8.6 17 8.6 17 8.6 Z" fill="white"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    function startRickRoll() {
+      const container = document.getElementById('container');
+      container.innerHTML = '<iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ?si=TGFsanGIychl8h6P&amp;controls=0&autoplay=1" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
+    }
+  </script>
+
+</body>
+</html>
